@@ -60,7 +60,6 @@ nav a {
   text-decoration: none;
 }
 nav a:hover, .wordmark:hover { color: var(--accent); }
-nav .nav-github { color: var(--accent); }
 
 .hero {
   display: grid;
