@@ -159,7 +159,7 @@ h1 {
 .project-list, .timeline { border-top: 1px solid var(--line); }
 .project-list li, .timeline li { border-bottom: 1px solid var(--line); }
 .project-list li { padding-block: 1.2rem; }
-.project-heading, .timeline li {
+.project-heading {
   display: flex;
   justify-content: space-between;
   gap: .25rem 2rem;
@@ -209,7 +209,15 @@ h1 {
 .project-certificate:hover img { border-color: var(--accent); }
 
 .experience { margin-bottom: clamp(3.5rem, 7vw, 5.75rem); }
-.timeline li { padding-block: 1.05rem; }
+.timeline li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .25rem 1rem;
+  padding-block: 1.05rem;
+}
+.timeline-logo { height: 2.9rem; padding: .3rem; }
+.timeline-logo img { width: 100%; height: 100%; object-fit: contain; }
 .timeline h3 { font-size: 1rem; }
 .timeline p { color: var(--muted); }
 .dates { flex: none; color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
@@ -231,7 +239,10 @@ h1 {
   h1 { font-size: clamp(2.3rem, 11vw, 3.4rem); }
   .intro { margin-top: .85rem; }
   .paper-grid { grid-template-columns: 1fr; }
-  .project-heading, .timeline li { flex-direction: column; }
+  .project-heading { flex-direction: column; }
+  .timeline li { grid-template-columns: auto minmax(0, 1fr); gap: .2rem .7rem; }
+  .timeline-logo { grid-row: span 2; width: 4.55rem; }
+  .timeline .dates { grid-column: 2; }
   .project-with-certificate { grid-template-columns: 1fr; }
   .project-certificate { width: min(100%, 12rem); }
 }
